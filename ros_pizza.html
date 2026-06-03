@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ro's Pizza</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #FDF6F0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
+    .wrap { width: 100%; max-width: 520px; }
+    .hero { border-radius: 20px; background: #D85A30; padding: 28px 24px 20px; margin-bottom: 1.5rem; text-align: center; }
+    .hero-title { font-size: 26px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .hero-sub { font-size: 14px; color: #F5C4B3; }
+    .pizza-svg { display: block; margin: 16px auto 0; }
+    .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #888780; text-transform: uppercase; margin-bottom: 10px; margin-top: 1.5rem; }
+    .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .size-card { background: #fff; border: 2px solid #E5E3DC; border-radius: 16px; padding: 14px 8px; text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s; }
+    .size-card:hover { transform: translateY(-2px); border-color: #B4B2A9; }
+    .size-card.sel { border-color: #D85A30; background: #FAECE7; }
+    .size-emoji { font-size: 32px; display: block; margin-bottom: 6px; }
+    .size-name { font-size: 13px; font-weight: 600; color: #2C2C2A; display: block; }
+    .size-price { font-size: 13px; color: #5F5E5A; display: block; margin-top: 2px; }
+    .size-card.sel .size-name { color: #712B13; }
+    .size-card.sel .size-price { color: #993C1D; }
+    .topping-row { display: flex; align-items: center; gap: 14px; background: #fff; border: 2px solid #E5E3DC; border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s; }
+    .topping-row:hover { transform: translateX(3px); border-color: #B4B2A9; }
+    .topping-row.sel { border-color: #D85A30; background: #FAECE7; }
+    .topping-graphic { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .pep-bg { background: #FCEBEB; }
+    .cheese-bg { background: #FAEEDA; }
+    .topping-info { flex: 1; }
+    .topping-name { font-size: 15px; font-weight: 600; color: #2C2C2A; display: block; }
+    .topping-row.sel .topping-name { color: #712B13; }
+    .topping-plus { font-size: 13px; color: #5F5E5A; display: block; }
+    .check-circle { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #B4B2A9; display: flex; align-items: center; justify-content: center; transition: all 0.15s; flex-shrink: 0; }
+    .topping-row.sel .check-circle { background: #D85A30; border-color: #D85A30; }
+    .check-circle i { font-size: 13px; color: white; opacity: 0; }
+    .topping-row.sel .check-circle i { opacity: 1; }
+    .receipt { margin-top: 1.5rem; background: #F1EFE8; border-radius: 16px; padding: 1.25rem; }
+    .receipt-row { display: flex; justify-content: space-between; font-size: 14px; color: #5F5E5A; padding: 4px 0; }
+    .receipt-divider { border: none; border-top: 1px dashed #B4B2A9; margin: 10px 0; }
+    .receipt-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; color: #2C2C2A; }
+    .order-btn { width: 100%; margin-top: 1rem; background: #D85A30; color: white; border: none; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.15s, transform 0.1s; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .order-btn:hover:not(:disabled) { background: #993C1D; }
+    .order-btn:active:not(:disabled) { transform: scale(0.98); }
+    .order-btn:disabled { background: #E5E3DC; color: #888780; cursor: not-allowed; }
+    .confirmed { background: #EAF3DE; border-radius: 14px; padding: 16px; margin-top: 1rem; text-align: center; display: none; }
+    .confirmed-title { font-size: 16px; font-weight: 600; color: #27500A; margin-bottom: 4px; }
+    .confirmed-sub { font-size: 13px; color: #3B6D11; }
+    .badge-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .badge { font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+    .badge-coral { background: #F5C4B3; color: #712B13; }
+    .badge-amber { background: #FAC775; color: #633806; }
+    .badge-green { background: #C0DD97; color: #27500A; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-title">Ro's Pizza</div>
+      <div class="hero-sub">Fresh. Hot. Yours.</div>
+      <svg class="pizza-svg" width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="54" fill="#EF9F27"/>
+        <circle cx="60" cy="60" r="50" fill="#FAC775"/>
+        <circle cx="60" cy="60" r="46" fill="#F0997B"/>
+        <circle cx="60" cy="60" r="44" fill="#EF9F27" opacity="0.5"/>
+        <circle cx="60" cy="60" r="42" fill="#FAC775"/>
+        <circle cx="45" cy="45" r="6" fill="#E24B4A"/>
+        <circle cx="72" cy="40" r="5" fill="#E24B4A"/>
+        <circle cx="38" cy="65" r="5" fill="#E24B4A"/>
+        <circle cx="68" cy="70" r="6" fill="#E24B4A"/>
+        <circle cx="55" cy="58" r="4" fill="#E24B4A"/>
+        <circle cx="80" cy="58" r="4" fill="#E24B4A"/>
+        <circle cx="50" cy="78" r="5" fill="#E24B4A"/>
+        <ellipse cx="52" cy="48" rx="5" ry="3" fill="#FAC775" opacity="0.9"/>
+        <ellipse cx="70" cy="62" rx="6" ry="3" fill="#FAC775" opacity="0.9"/>
+        <ellipse cx="42" cy="72" rx="4" ry="2.5" fill="#FAC775" opacity="0.9"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#BA7517" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <div class="section-label">Choose your size</div>
+    <div class="size-grid">
+      <div class="size-card" onclick="selectSize('s',25,this)">
+        <span class="size-emoji">🍕</span>
+        <span class="size-name">Small</span>
+        <span class="size-price">R25</span>
+      </div>
+      <div class="size-card" onclick="selectSize('m',45,this)">
+        <span class="size-emoji">🍕</span>
+        <span class="size-name">Medium</span>
+        <span class="size-price">R45</span>
+      </div>
+      <div class="size-card" onclick="selectSize('l',75,this)">
+        <span class="size-emoji">🍕</span>
+        <span class="size-name">Large</span>
+        <span class="size-price">R75</span>
+      </div>
+    </div>
+
+    <div class="section-label">Toppings</div>
+    <div class="topping-row" onclick="toggleTopping('pepperoni',5,this)">
+      <div class="topping-graphic pep-bg">🍖</div>
+      <div class="topping-info">
+        <span class="topping-name">Pepperoni</span>
+        <span class="topping-plus">+ R5</span>
+      </div>
+      <div class="check-circle"><i class="ti ti-check"></i></div>
+    </div>
+    <div class="topping-row" onclick="toggleTopping('cheese',10,this)">
+      <div class="topping-graphic cheese-bg">🧀</div>
+      <div class="topping-info">
+        <span class="topping-name">Extra cheese</span>
+        <span class="topping-plus">+ R10</span>
+      </div>
+      <div class="check-circle"><i class="ti ti-check"></i></div>
+    </div>
+
+    <div class="receipt">
+      <div class="receipt-row" id="r-size" style="display:none"><span id="r-size-lbl">Pizza</span><span id="r-size-val"></span></div>
+      <div class="receipt-row" id="r-pep" style="display:none"><span>Pepperoni</span><span>+R5</span></div>
+      <div class="receipt-row" id="r-cheese" style="display:none"><span>Extra cheese</span><span>+R10</span></div>
+      <hr class="receipt-divider">
+      <div class="receipt-total"><span>Total</span><span id="r-total">R0</span></div>
+    </div>
+
+    <button class="order-btn" id="order-btn" onclick="placeOrder()" disabled>
+      <i class="ti ti-pizza" style="font-size:18px"></i>
+      Select a size to order
+    </button>
+
+    <div class="confirmed" id="confirmed">
+      <div class="confirmed-title">Order confirmed!</div>
+      <div class="confirmed-sub" id="confirmed-sub"></div>
+      <div class="badge-row" id="badge-row"></div>
+    </div>
+  </div>
+
+  <script>
+    let state = { size: null, sizePrice: 0, pepperoni: false, cheese: false };
+    const sizeNames = { s: 'Small pizza', m: 'Medium pizza', l: 'Large pizza' };
+
+    function selectSize(s, p, el) {
+      document.querySelectorAll('.size-card').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel');
+      state.size = s; state.sizePrice = p;
+      update();
+    }
+
+    function toggleTopping(t, p, el) {
+      state[t] = !state[t];
+      el.classList.toggle('sel', state[t]);
+      update();
+    }
+
+    function update() {
+      let total = state.sizePrice + (state.pepperoni ? 5 : 0) + (state.cheese ? 10 : 0);
+      document.getElementById('r-total').textContent = 'R' + total;
+      const sr = document.getElementById('r-size');
+      if (state.size) {
+        sr.style.display = 'flex';
+        document.getElementById('r-size-lbl').textContent = sizeNames[state.size];
+        document.getElementById('r-size-val').textContent = 'R' + state.sizePrice;
+      } else { sr.style.display = 'none'; }
+      document.getElementById('r-pep').style.display = state.pepperoni ? 'flex' : 'none';
+      document.getElementById('r-cheese').style.display = state.cheese ? 'flex' : 'none';
+      const btn = document.getElementById('order-btn');
+      btn.disabled = !state.size;
+      btn.innerHTML = state.size
+        ? '<i class="ti ti-pizza" style="font-size:18px"></i> Place order — R' + total
+        : '<i class="ti ti-pizza" style="font-size:18px"></i> Select a size to order';
+    }
+
+    function placeOrder() {
+      let total = state.sizePrice + (state.pepperoni ? 5 : 0) + (state.cheese ? 10 : 0);
+      document.getElementById('confirmed-sub').textContent = sizeNames[state.size] + ' · R' + total + ' · Hot and ready soon!';
+      const br = document.getElementById('badge-row');
+      br.innerHTML = '<span class="badge badge-coral">' + sizeNames[state.size] + '</span>'
+        + (state.pepperoni ? '<span class="badge badge-amber">Pepperoni</span>' : '')
+        + (state.cheese ? '<span class="badge badge-amber">Extra cheese</span>' : '')
+        + '<span class="badge badge-green">R' + total + '</span>';
+      document.getElementById('confirmed').style.display = 'block';
+      const btn = document.getElementById('order-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ti ti-check" style="font-size:18px"></i> Order placed!';
+    }
+  </script>
+</body>
+</html>
